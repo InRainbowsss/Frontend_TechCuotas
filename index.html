@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <title>TechCuotas · Ingresar</title>
+</head>
+<body>
+<div class="login">
+  <section class="login-art">
+    <div class="brand" style="border:none;padding:0">
+      <div class="brand-mark"><i data-lucide="store"></i></div>
+      <div><div class="brand-name">Tech<span>Cuotas</span></div><div class="brand-tag">Tu comercio más cerca de tus clientes</div></div>
+    </div>
+    <div>
+      <h1>El crédito de tu bodega, <em>ordenado</em> y transparente.</h1>
+      <p class="mt">Registra ventas al crédito, genera cronogramas con el método francés, controla la mora y cobra con prelación, todo en un solo lugar.</p>
+    </div>
+    <div class="login-feats">
+      <div><b>Método francés</b>Cuotas fijas con gracia total</div>
+      <div><b>TCEA</b>Costo real del crédito</div>
+      <div><b>Prelación</b>Mora → interés → capital</div>
+    </div>
+  </section>
+
+  <section class="login-form">
+    <form class="login-box" id="formLogin">
+      <h2>Bienvenido</h2>
+      <p class="muted">Ingresa con tu usuario para continuar.</p>
+      <div class="field"><label>Usuario</label><input id="username" autocomplete="username" required placeholder="admin_tienda1"></div>
+      <div class="field"><label>Contraseña</label><input id="password" type="password" autocomplete="current-password" required placeholder="••••••••"></div>
+      <div id="loginError" class="notice bad mt hide"></div>
+      <button class="btn btn-primary btn-block mt" id="btnLogin"><i data-lucide="log-in"></i> Ingresar</button>
+      <div class="notice gold demo"><i data-lucide="key-round"></i><div><b>Usuarios de prueba</b><br>admin_tienda1 / admin123 · admin_sistema / admin123</div></div>
+    </form>
+  </section>
+</div>
+<div id="toasts"></div>
+<script src="js/api.js"></script>
+<script>
+  if (Sesion.obtener()) location.href = "app.html";
+  lucide.createIcons();
+  document.getElementById("formLogin").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById("btnLogin"), err = document.getElementById("loginError");
+    btn.disabled = true; err.classList.add("hide");
+    try {
+      const u = await api.post("/auth/login", { username: username.value.trim(), password: password.value });
+      Sesion.guardar(u);
+      location.href = "app.html";
+    } catch (ex) {
+      err.textContent = ex.message; err.classList.remove("hide");
+    } finally { btn.disabled = false; }
+  });
+</script>
+</body>
+</html>
