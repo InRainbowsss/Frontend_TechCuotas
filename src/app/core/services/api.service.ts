@@ -2,8 +2,9 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { AuthService } from './auth.service';
+import { environment } from '../../../environments/environment';
 
-export const API_URL = 'http://localhost:8080/upc/api/V1';
+export const API_URL = environment.apiUrl;
 
 @Injectable({ providedIn: 'root' })
 export class ApiService {
@@ -30,7 +31,7 @@ export class ApiService {
     } catch (err) {
       if (err instanceof HttpErrorResponse) {
         if (err.status === 0) {
-          throw new Error('No se pudo conectar con el backend. ¿Está corriendo DemoApplication en IntelliJ?');
+          throw new Error('No se pudo conectar con el servidor backend. Verifica que el servicio esté activo.');
         }
         if (err.status === 401 && !ruta.startsWith('/auth/login')) {
           this.auth.salir();
