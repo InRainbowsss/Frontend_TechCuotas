@@ -113,6 +113,7 @@ h1, h2, h3 { margin: 0; }
 
 /* ---------- Cards / grid ---------- */
 .grid-2 { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 20px; align-items: start; }
+.grid-2-rev { grid-template-columns: 380px minmax(0, 1fr); }
 .grid-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
 .grid-half { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
@@ -160,11 +161,12 @@ tr.total td { font-weight: 800; background: var(--oro-50); }
 .b-gold { background: var(--oro-50); color: var(--oro-600); border: 1px solid var(--oro-200); }
 
 /* ---------- Forms ---------- */
-.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
 .form-grid .full { grid-column: 1 / -1; }
+.field { min-width: 0; }
 .field label { display: flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 700; margin-bottom: 6px; }
 .field input, .field select, .field textarea {
-  width: 100%; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: #fff; outline: none; transition: border .15s, box-shadow .15s;
+  width: 100%; min-width: 0; max-width: 100%; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: #fff; outline: none; transition: border .15s, box-shadow .15s;
 }
 .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--vino-500); box-shadow: 0 0 0 3px rgba(150, 44, 66, .12); }
 .field input[readonly] { background: var(--bg); }
@@ -284,7 +286,7 @@ tr.total td { font-weight: 800; background: var(--oro-50); }
 .login-box .demo { margin-top: 18px; font-size: 12.5px; }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1180px) { .grid-2 { grid-template-columns: 1fr; } }
+@media (max-width: 1180px) { .grid-2, .grid-2-rev { grid-template-columns: 1fr; } }
 @media (max-width: 900px) {
   .app { grid-template-columns: 1fr; }
   .sidebar { position: fixed; left: 0; top: 0; width: 260px; z-index: 60; transform: translateX(-100%); transition: transform .2s; }

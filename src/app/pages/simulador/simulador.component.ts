@@ -17,7 +17,7 @@ import { CronogramaTableComponent } from '../../shared/cronograma-table/cronogra
       titulo="Simulador del método francés"
       sub="Resuelve un problema paso a paso. No guarda nada en la base de datos." />
 
-    <div class="grid-2" style="grid-template-columns: 380px minmax(0,1fr)">
+    <div class="grid-2 grid-2-rev">
       <div class="card">
         <div class="card-head"><h3><span class="ico"><app-icon name="sliders-horizontal" /></span>Datos del problema</h3></div>
         <form class="card-body" (ngSubmit)="resolver()">
@@ -34,9 +34,9 @@ import { CronogramaTableComponent } from '../../shared/cronograma-table/cronogra
               </div>
             </div>
             @if (form.modalidadPago === 'CUOTAS') {
-              <div class="field"><label>N.° de cuotas</label><input name="numeroCuotas" type="number" min="2" [(ngModel)]="form.numeroCuotas"></div>
+              <div class="field full"><label>N.° de cuotas</label><input name="numeroCuotas" type="number" min="2" [(ngModel)]="form.numeroCuotas"></div>
             }
-            <div class="field"><label>Fecha de compra</label><input name="fechaCompra" type="datetime-local" [(ngModel)]="form.fechaCompra"></div>
+            <div class="field full"><label>Fecha de compra</label><input name="fechaCompra" type="datetime-local" [(ngModel)]="form.fechaCompra"></div>
 
             <div class="section-title">Tasa</div>
             <div class="field"><label>Tipo</label>
@@ -61,11 +61,11 @@ import { CronogramaTableComponent } from '../../shared/cronograma-table/cronogra
             <div class="field"><label>Día de pago</label><input name="diaPago" type="number" min="1" max="28" [(ngModel)]="form.diaPago"></div>
 
             <div class="section-title">Mora (opcional)</div>
-            <div class="field">
+            <div class="field full">
               <label>Tasa moratoria (%) <span class="tip" data-tip="TEA moratoria. Déjala vacía si no quieres calcular mora."><app-icon name="info" /></span></label>
               <input name="tasaMora" type="number" step="0.0000001" [(ngModel)]="form.tasaMora" placeholder="12">
             </div>
-            <div class="field"><label>Fecha real de pago</label><input name="fechaPagoReal" type="datetime-local" [(ngModel)]="form.fechaPagoReal"></div>
+            <div class="field full"><label>Fecha real de pago</label><input name="fechaPagoReal" type="datetime-local" [(ngModel)]="form.fechaPagoReal"></div>
           </div>
           <button class="btn btn-primary btn-block mt" type="submit" [disabled]="cargando()">
             @if (cargando()) {
