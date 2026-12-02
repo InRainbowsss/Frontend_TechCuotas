@@ -64,7 +64,7 @@ import { IconComponent } from '../../shared/icon/icon.component';
         <form class="card-body" (ngSubmit)="registrarPago()">
           <div class="field">
             <label>Estado de cuenta</label>
-            <select name="ec" [ngModel]="ecId()" (ngModelChange)="ecId.set($event); reset()" required>
+            <select name="ec" [ngModel]="ecId()" (ngModelChange)="onSelectEc($event)" required>
               <option [ngValue]="null">Selecciona…</option>
               @for (e of porCobrar(); track e.idEstadoCuenta) {
                 <option [ngValue]="e.idEstadoCuenta">
@@ -80,7 +80,7 @@ import { IconComponent } from '../../shared/icon/icon.component';
                 <app-icon name="info" />
               </span>
             </label>
-            <input name="fpago" type="datetime-local" [ngModel]="fpago()" (ngModelChange)="fpago.set($event); reset()">
+            <input name="fpago" type="datetime-local" [min]="minFechaPago()" [max]="maxFechaPago()" [ngModel]="fpago()" (ngModelChange)="fpago.set($event); reset()">
           </div>
           <button type="button" class="btn btn-outline btn-block mt" [disabled]="calculando()" (click)="calcular()">
             @if (calculando()) {
@@ -150,7 +150,7 @@ export class PagosComponent implements OnInit {
     const pre = Number(this.route.snapshot.queryParamMap.get('ec'));
     await this.cargar();
     if (pre) {
-      this.ecId.set(pre);
+      this.onSelectEc(pre);
       await this.calcular();
     }
   }
@@ -169,6 +169,31 @@ export class PagosComponent implements OnInit {
     } finally {
       this.cargando.set(false);
     }
+  }
+
+  onSelectEc(id: number | null): void {
+    this.ecId.set(id);
+    this.reset();
+    const ec = this.porCobrar().find((e) => e.idEstadoCuenta === id);
+    if (ec && ec.fechaCorte > fmt.hoy()) {
+      this.fpago.set(`${ec.fechaPago}T10:00`);
+    }
+  }
+
+  minFechaPago(): string {
+    const ec = this.porCobrar().find((e) => e.idEstadoCuenta === this.ecId());
+    return ec?.fechaCorte ? `${ec.fechaCorte}T00:00` : '';
+  }
+
+  maxFechaPago(): string {
+    const ec = this.porCobrar().find((e) => e.idEstadoCuenta === this.ecId());
+    if (!ec?.fechaPago) return '';
+    const d = new Date(`${ec.fechaPago}T00:00:00`);
+    d.setDate(d.getDate() + 365);
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}T23:59`;
   }
 
   reset(): void {

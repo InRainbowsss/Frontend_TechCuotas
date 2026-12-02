@@ -47,7 +47,7 @@ import { IconComponent } from '../../shared/icon/icon.component';
           <div class="form-grid">
             <div class="field">
               <label>Cliente</label>
-              <select [(ngModel)]="clienteId">
+              <select [ngModel]="clienteId" (ngModelChange)="onClienteChange($event)">
                 @for (c of clientes(); track c.idCliente) {
                   <option [ngValue]="c.idCliente">{{ c.apellidos }}, {{ c.nombres }}</option>
                 }
@@ -55,6 +55,9 @@ import { IconComponent } from '../../shared/icon/icon.component';
             </div>
             <div class="field"><label>Fecha de corte</label><input type="date" [(ngModel)]="gfc"></div>
           </div>
+          @if (clienteActual(); as cl) {
+            <p class="hint muted mt-s">Corte día {{ cl.diaCorte }} · Pago día {{ cl.diaPago }}. En compras en cuotas, la 1.ª cuota se factura en el corte del mes siguiente tras el período de gracia.</p>
+          }
           <button class="btn btn-outline btn-block mt" [disabled]="genUno()" (click)="generarUno()">
             @if (genUno()) {
               <app-icon name="loader-2" iconClass="spin" /> Generando…
@@ -104,11 +107,29 @@ export class EstadosComponent implements OnInit {
       ]);
       this.lista.set(est);
       this.clientes.set(clis);
-      if (!this.clienteId && clis.length) this.clienteId = clis[0].idCliente;
+      if (!this.clienteId && clis.length) {
+        this.onClienteChange(clis[0].idCliente);
+      }
     } catch (e) {
       this.ui.toast(e instanceof Error ? e.message : 'Error cargando estados de cuenta', true);
     } finally {
       this.cargando.set(false);
+    }
+  }
+
+  clienteActual(): Cliente | null {
+    return this.clientes().find((c) => c.idCliente === this.clienteId) ?? null;
+  }
+
+  onClienteChange(id: number | null): void {
+    this.clienteId = id;
+    const cl = this.clienteActual();
+    if (cl?.diaCorte) {
+      const hoy = new Date();
+      const y = hoy.getFullYear();
+      const m = String(hoy.getMonth() + 1).padStart(2, '0');
+      const d = String(cl.diaCorte).padStart(2, '0');
+      this.gfc = `${y}-${m}-${d}`;
     }
   }
 
